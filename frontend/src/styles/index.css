@@ -348,8 +348,8 @@ select { appearance: none; padding-right: 28px; background-image: url("data:imag
 }
 @media (max-width: 700px) {
   .shell, .shell.collapsed { display: block; }
-  .sidebar { position: fixed; inset: 0 auto 0 0; width: 237px; transform: translateX(-105%); transition: transform .22s ease; }
-  .mobile-open .sidebar { transform: translateX(0); }
+  .sidebar { position: fixed; inset: 0 auto 0 0; width: 237px; visibility: hidden; transform: translateX(-105%); transition: transform .22s ease, visibility .22s; }
+  .mobile-open .sidebar { visibility: visible; transform: translateX(0); }
   .mobile-toggle, .mobile-close, .mobile-scrim { display: inline-flex !important; }
   .collapse-toggle, .workspace-icon, .breadcrumbs > span, .breadcrumbs > svg:nth-last-of-type(1) { display: none; }
   .collapsed .brand > span, .collapsed .nav-item span, .collapsed .nav-heading, .collapsed .side-status div { display: block; }

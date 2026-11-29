@@ -47,7 +47,7 @@ export default function Overview() {
     { label: 'Transactions processed', value: m ? <Count value={m.processed} /> : '—', icon: ScanLine, detail: 'Retained scoring events', tone: 'green' },
     { label: 'Flagged transactions', value: m ? <Count value={m.flagged} /> : '—', icon: ShieldAlert, detail: m ? `${percent(m.alert_frequency)} of scored events` : 'Review and high risk', tone: 'yellow' },
     { label: 'PR-AUC', value: v ? number(v.pr_auc, 3) : '—', icon: ChartIcon, detail: 'Trapezoidal · validation', tone: 'green' },
-    { label: 'Avg. inference latency', value: m?.average_latency_ms == null ? '—' : <>{number(m.average_latency_ms, 2)} <small>ms</small></>, icon: Clock3, detail: m?.p95_latency_ms == null ? 'Measured model scoring' : `P95 ${number(m.p95_latency_ms, 2)} ms · measured`, tone: 'green' },
+    { label: 'Avg. inference latency', value: m?.average_latency_ms == null ? '—' : <>{number(m.average_latency_ms, 3)} <small>ms</small></>, icon: Clock3, detail: m?.p95_latency_ms == null ? 'Measured model scoring' : `P95 ${number(m.p95_latency_ms, 3)} ms · measured`, tone: 'green' },
   ];
   return <Page title="Transaction overview" description="Monitor scoring activity, risk distribution, and model performance."
     action={<Link className="btn primary" to="/transactions"><Play size={15} fill="currentColor" /> Open transaction stream</Link>}>
