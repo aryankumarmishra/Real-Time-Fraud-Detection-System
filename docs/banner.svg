@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="252" viewBox="0 0 1200 252" role="img" aria-labelledby="title desc">
+ <title id="title">FraudLens</title>
+ <desc id="desc">Real-Time Transaction Intelligence</desc>
+ <rect width="1200" height="252" rx="12" fill="#071510"/>
+ <rect x=".5" y=".5" width="1199" height="251" rx="12" fill="none" stroke="#375145"/>
+ <path d="M690 164H1154M690 126H1154M690 88H1154" stroke="#284337" stroke-dasharray="4 6"/>
+ <path d="M690 155h68l30-14 52 10 38-37 53 9 46-24 48 9 30-32 35 19 41-37h23" fill="none" stroke="#80B918" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M690 172h464" stroke="#DDDF00" stroke-opacity=".5" stroke-width="2"/>
+ <g transform="translate(49 71) scale(2.6)">
+  <path d="M18 2.5 32 8.5v9C32 24 26.5 30.2 18 34 9.5 30.2 4 24 4 17.5v-9L18 2.5Z" fill="#80B918"/>
+  <path d="M18 7.5 27 11.3v6.4c0 4.4-3.7 8.6-9 11.5-5.3-2.9-9-7.1-9-11.5v-6.4l9-3.8Z" fill="#142D22"/>
+  <path d="M12 18h3.3l2-4.2 2.4 8.2 2-4h2.5" stroke="#DDDF00" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <text x="168" y="120" fill="#F2F5F3" font-family="system-ui, sans-serif" font-size="58" font-weight="700" letter-spacing="-3">fraudlens<tspan fill="#AACC00">.</tspan></text>
+ <text x="170" y="159" fill="#91A89B" font-family="system-ui, sans-serif" font-size="22">Real-Time Transaction Intelligence</text>
+</svg>
