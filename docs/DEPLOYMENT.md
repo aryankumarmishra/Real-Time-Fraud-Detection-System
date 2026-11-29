@@ -1,5 +1,18 @@
 # Deployment and operations
 
+## Verified public instance
+
+The production Railway deployment serves benchmark bundle `20261129-063404-76274b69` from one CPU replica with a mounted 500 MB SQLite volume. Browser checks exercised all 10 routes at desktop and mobile sizes, single scoring, CSV upload and download, SHAP, threshold simulation, and replay start, pause and reset. Public API checks independently confirmed health, predictions, a 100-row batch and WebSocket events. [Public dashboard](https://fraudlens-production-c147dd93.up.railway.app) · [Health check](https://fraudlens-production-c147dd93.up.railway.app/api/health)
+
+| Serving measurement | Observed |
+|---|---:|
+| Median single-row scoring, 15 warmed requests | 4.69 ms |
+| Nearest-rank P95 single-row scoring, 15 warmed requests | 9.42 ms |
+| Median end-to-end HTTP time from the verification environment | 137.46 ms |
+| Model scoring throughput for one 100-row batch | 17,497 rows/s |
+
+The benchmark cycled through anonymised held-out examples. Scoring times cover the calibrated classifier and Isolation Forest together. The measured batch rate excludes database writes and network time. These observations describe the tested deployment and request sample.
+
 ## Container release
 
 A single Docker image compiles the React frontend and serves it from FastAPI. One Uvicorn worker owns WebSocket connections and replay session controls. The production candidate is packaged locally with `python -m scripts.package_bundle`. For local releases, place the bundle at `deploy/serving.tar.gz`. Automated builds fetch the SHA-pinned bundle listed in `deploy/bundle.env` and verify both the archive digest and internal manifest. The main Git branch carries source, sample-independent tests and documentation.

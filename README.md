@@ -1,6 +1,10 @@
 # FraudLens · Real-Time Transaction Intelligence
 
+![FraudLens project banner](docs/banner.svg)
+
 FraudLens is an educational fraud-screening prototype built on the European cardholder benchmark. It scores actual transactions, explains predictions, replays historical records, and compares supervised and anomaly models under explicit review costs.
+
+[Live dashboard](https://fraudlens-production-c147dd93.up.railway.app) · [Swagger API](https://fraudlens-production-c147dd93.up.railway.app/docs) · [Trained models and benchmark artifacts](https://github.com/aryankumarmishra/Real-Time-Fraud-Detection-System/tree/model-bundles)
 
 ## Run it
 
@@ -10,6 +14,12 @@ docker compose up --build
 ```
 
 The image uses a version-pinned, checksummed bundle from [the benchmark artifact branch](https://github.com/aryankumarmishra/Real-Time-Fraud-Detection-System/tree/model-bundles). It starts one CPU worker, uses a named SQLite volume, and serves the React build and FastAPI from one origin. The dashboard includes ten pages covering predictions, WebSocket replay, model evaluation, anomaly PCA, validation threshold simulation, MLflow runs, dataset insights, API documentation and project details.
+
+## Dashboard
+
+![FraudLens transaction overview showing measured historical replay results](docs/dashboard.png)
+
+[Analyzer with local SHAP](docs/analyzer.png) · [Mobile dashboard](docs/mobile.png)
 
 ## Benchmark results
 
@@ -66,6 +76,9 @@ curl -fsS "$BASE/api/dataset/examples" |
 Use `/api/explain` with the same feature payload for SHAP attributions. Batch requests accept 1–100 JSON records. The analyzer converts CSV rows into schema-validated JSON. See the in-app API reference or `/docs` for replay credentials, structured errors and rate limits.
 
 ## Development and deployment
+
+[GitHub Actions](https://github.com/aryankumarmishra/Real-Time-Fraud-Detection-System/actions) checks the Python and React projects. The benchmark publication passed 27 Python tests, 3 frontend tests, lint, TypeScript, and the production frontend build. It also exercised all eight notebooks using real artifacts.
+
 
 ```bash
 python -m pytest
