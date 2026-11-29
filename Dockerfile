@@ -1,7 +1,10 @@
+# syntax=docker/dockerfile:1
 FROM node:22-bookworm-slim AS dashboard
 WORKDIR /build
 COPY frontend/package*.json ./
-RUN npm ci --no-audit --no-fund
+RUN --mount=type=secret,id=proxy_ca \
+    if [ -r /run/secrets/proxy_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; fi \
+    && npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
@@ -15,13 +18,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 util-l
     && groupadd --gid 10001 fraudlens && useradd --uid 10001 --gid 10001 --no-create-home fraudlens \
     && install -d -o fraudlens -g fraudlens /data
 COPY requirements-runtime.txt ./
-RUN pip install --no-cache-dir -r requirements-runtime.txt
+RUN --mount=type=secret,id=proxy_ca \
+    if [ -r /run/secrets/proxy_ca ]; then export PIP_CERT=/run/secrets/proxy_ca; fi \
+    && pip install --no-cache-dir -r requirements-runtime.txt
 COPY ml ml/
 COPY backend backend/
 COPY --from=dashboard /build/dist frontend/dist/
 COPY scripts/container-start.sh /usr/local/bin/fraudlens-start
 COPY deploy/ /tmp/deploy/
-RUN mkdir -p "$ARTIFACT_DIR" \
+RUN --mount=type=secret,id=proxy_ca \
+    if [ -r /run/secrets/proxy_ca ]; then export SSL_CERT_FILE=/run/secrets/proxy_ca; fi \
+    && mkdir -p "$ARTIFACT_DIR" \
     && if [ ! -f /tmp/deploy/serving.tar.gz ]; then \
          . /tmp/deploy/bundle.env \
          && python -c 'import sys, urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])' "$MODEL_BUNDLE_URL" /tmp/deploy/serving.tar.gz \

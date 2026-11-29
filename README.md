@@ -9,7 +9,7 @@ docker compose up --build
 # Dashboard and Swagger are served at http://localhost:8000 and http://localhost:8000/docs
 ```
 
-The image uses a version-pinned, checksummed bundle from [Benchmark v1](https://github.com/aryankumarmishra/Real-Time-Fraud-Detection-System/releases/tag/benchmark-v1). It starts one CPU worker, uses a named SQLite volume, and serves the React build and FastAPI from one origin. The dashboard includes ten pages covering predictions, WebSocket replay, model evaluation, anomaly PCA, validation threshold simulation, MLflow runs, dataset insights, API documentation and project details.
+The image uses a version-pinned, checksummed bundle from [the benchmark artifact branch](https://github.com/aryankumarmishra/Real-Time-Fraud-Detection-System/tree/model-bundles). It starts one CPU worker, uses a named SQLite volume, and serves the React build and FastAPI from one origin. The dashboard includes ten pages covering predictions, WebSocket replay, model evaluation, anomaly PCA, validation threshold simulation, MLflow runs, dataset insights, API documentation and project details.
 
 ## Benchmark results
 
