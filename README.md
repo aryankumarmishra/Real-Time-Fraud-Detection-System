@@ -94,6 +94,12 @@ For a local Python process, build the dashboard first, then run `uvicorn backend
 
 The historical demo stores transaction references and predictions for a configurable retention window. Only anonymous numerical features are accepted. There is no public model upload or training path. The public experiment history is a read-only MLflow export. Feature drift and replay detection rates describe the retained demonstration events. The 2013 benchmark does not establish current monetary loss, banking performance, or generalisation to other datasets. Risk decisions are advisory.
 
+## Roadmap
+
+- Evaluate calibration and review policies on newer, prospectively labelled transactions.
+- Compare fixed alert budgets and quantify threshold uncertainty across chronological windows.
+- Add a shared replay broker and shared rate limiting for multi-replica installations.
+
 ## Developer
 
 **Aryan Kumar Mishra** · B.Tech CSE — Artificial Intelligence and Machine Learning Student

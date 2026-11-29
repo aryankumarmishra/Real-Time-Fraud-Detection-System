@@ -11,7 +11,7 @@ The TensorFlow mirror of the ULB and Worldline European cardholder dataset has S
 | Validation | 42,558 | 55 | 132,906–151,319 |
 | Test | 42,561 | 52 | 151,320–172,792 |
 
-Equal timestamps stay in one window. Amount becomes log1p(Amount), and the classifier uses it alongside V1–V28. Time is retained for chronology and assigned as part of the input contract. All scaling, sampling and learned transforms used for training are fitted inside a train-only pipeline. K-fold alternatives can leak chronological patterns, so the optional bounded search uses growing time-series splits. The calibrated supervised models each fit a sigmoid on their independent calibration predictions.
+Equal timestamps stay in one window. The publisher provides V1–V28 as precomputed PCA features. Its original fitting procedure is undisclosed, so the leakage checks cover the transforms fitted by FraudLens. Amount becomes log1p(Amount), and the classifier uses it alongside V1–V28. Time is retained for chronology and assigned as part of the input contract. All scaling, sampling and learned transforms used for training are fitted inside a train-only pipeline. K-fold alternatives can leak chronological patterns, so the optional bounded search uses growing time-series splits. The calibrated supervised models each fit a sigmoid on their independent calibration predictions.
 
 ## Benchmark comparison
 
