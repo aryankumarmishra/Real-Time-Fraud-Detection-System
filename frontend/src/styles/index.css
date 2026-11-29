@@ -154,7 +154,7 @@ h1,h2,h3,p,figure { margin: 0; }
 .legend-inline { color: var(--muted); font-size: 11.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 1px 1px 3px; }
 
 .table-panel { overflow: hidden; }
-.table-scroll { overflow: auto; scrollbar-color: #425c4b #101f18; }
+.table-scroll { position: relative; overflow: auto; scrollbar-color: #425c4b #101f18; }
 .data-table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
 .data-table th { background: #0a1b13; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #a2b8aa; font-weight: 535; }
 .data-table td, .data-table th { padding: 10px 14px; font-size: 12px; }
