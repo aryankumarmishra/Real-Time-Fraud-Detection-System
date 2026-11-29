@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy, ExternalLink, Github } from 'lucide-react';
-import { useActive, useEvaluation } from '../hooks/api';
+import { useActive, useEvaluation, useHistory } from '../hooks/api';
 import { number, Page, Panel, percent } from '../components/ui';
 import { Flow } from './Overview';
 
@@ -24,6 +24,7 @@ function Code({ children }: { children: string }) {
 
 export function ApiDocs() {
   const origin = location.origin;
+  const example = useHistory({source: 'replay', limit: 1}).data?.items[0];
   return <Page title="API documentation" description="Integrate scoring, explanations, and replay through the JSON API."
     action={<a className="btn primary" href="/docs" target="_blank" rel="noreferrer">Open Swagger <ExternalLink size={15}/></a>}>
     <div className="workspace-grid">
@@ -57,6 +58,11 @@ print(response.json())`}</Code>
         <p>Administrative retention requires a configured bearer credential. The MLflow server and promotion CLI are private.</p>
       </div></Panel>
       <Panel title="Response and error examples"><div className="padded prose"><p>Successful scoring returns the transaction ID, calibrated probability, anomaly percentile, decision, model version, latency, timestamp, and explanation route.</p>
+        {example && <Code>{JSON.stringify({
+          transaction_id: example.id, probability: example.probability, anomaly_score: example.anomaly_score,
+          risk: example.risk, model_version: example.model_version, latency_ms: example.latency_ms,
+          predicted_at: example.predicted_at,
+        }, null, 2)}</Code>}
         <Code>{`{
   "error": {
     "code": "validation_error",

@@ -33,6 +33,7 @@ RUN mkdir -p "$ARTIFACT_DIR" \
        fi \
     && tar -xzf /tmp/deploy/serving.tar.gz -C "$ARTIFACT_DIR" \
     && python -c 'from ml.model_registry import active_directory, verify_bundle; verify_bundle(active_directory())' \
+    && chmod -R a+rX /app/backend /app/ml /app/frontend "$ARTIFACT_DIR" \
     && rm -rf /tmp/deploy
 COPY --from=python-deps /opt/inference /opt/inference
 EXPOSE 8000

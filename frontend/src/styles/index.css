@@ -192,6 +192,7 @@ h1,h2,h3,p,figure { margin: 0; }
 .flow-step { min-width: 0; padding: 9px 3px; display: flex; align-items: center; justify-content: center; gap: 7px; background: #14291e; border: 1px solid var(--line); color: #b1c7b7; border-radius: 6px; font-size: 12px; transition: background .2s, color .2s; }
 .flow-step.selected { background: #253821; color: #d1df91; border-color: #526440; }
 .flow-dot { position: absolute; left: 9%; top: 4px; z-index: 1; border-radius: 50%; width: 7px; height: 7px; animation: move-dot 5s linear infinite; }
+.flow-track.paused .flow-dot { animation-play-state: paused; }
 .flow-dot.green { background: #75b853; }
 .flow-dot.yellow { background: #dddf00; animation-delay: -2.5s; }
 @keyframes move-dot { from { left: 9%; opacity: 0; } 7%, 93% { opacity: 1; } to { left: 91%; opacity: 0; } }

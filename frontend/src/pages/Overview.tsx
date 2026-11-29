@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AreaChart as ChartIcon, ArrowRight, CircleCheck, Clock3, Database, Fingerprint, Gauge, ListFilter, Play, ScanLine, ShieldAlert, Workflow } from 'lucide-react';
 import { useActive, useEvaluation, useHealth, useHistory, useMetrics } from '../hooks/api';
@@ -20,8 +20,14 @@ const stages = [
 
 export function Flow() {
   const [stage, setStage] = useState(0);
+  const [hidden, setHidden] = useState(document.hidden);
+  useEffect(() => {
+    const visibility = () => setHidden(document.hidden);
+    document.addEventListener('visibilitychange', visibility);
+    return () => document.removeEventListener('visibilitychange', visibility);
+  }, []);
   return <Panel title="How a transaction is scored" detail="Illustrative processing flow" className="flow-panel">
-    <div className="flow-track">
+    <div className={`flow-track ${hidden ? 'paused' : ''}`}>
       {stages.map(({ icon: Icon, title }, i) => <button key={title} onClick={() => setStage(i)} className={`flow-step ${i === stage ? 'selected' : ''}`} aria-pressed={i === stage}>
         <Icon size={17}/><span>{title}</span>
       </button>)}
@@ -85,7 +91,7 @@ export default function Overview() {
       <span className="version mono">{active.data ? `v${active.data.registry_version}` : '—'}</span>
       <div className="strip-stat"><span>Precision</span><b>{percent(v?.precision)}</b></div>
       <div className="strip-stat"><span>Recall</span><b>{percent(v?.recall)}</b></div>
-      <div className="strip-stat"><span>Replay fraud detection</span><b>{percent(m?.fraud_detection_rate)}</b></div>
+      <div className="strip-stat"><span>Replay fraud detection</span><b title={m?.labeled_fraud ? `${m.detected_fraud} of ${m.labeled_fraud} labelled fraud events flagged` : undefined}>{percent(m?.fraud_detection_rate)}</b></div>
       <div className="strip-status"><span className={`status-dot ${health.data ? 'ok' : ''}`} />{health.data ? 'Operational' : health.isError ? 'Unavailable' : 'Checking'}</div>
     </section>
     <Panel title="Recent flagged transactions" detail="Requires review and high-risk scoring events"

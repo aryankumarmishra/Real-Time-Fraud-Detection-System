@@ -3,13 +3,17 @@ import type { Active, Candidate, Dataset, Evaluation, ExperimentHistory, Feature
 
 type ApiError = { error?: { message?: string; fields?: { field: string; message: string }[] } };
 
+export class RequestError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
+}
+
 export async function api<T>(route: string, init?: RequestInit): Promise<T> {
   const response = await fetch(route, init);
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
     const details = (result as ApiError).error;
     const fields = details?.fields?.slice(0, 4).map(x => `${x.field.replace(/^body\.?/, '')}: ${x.message}`);
-    throw new Error(fields?.length ? fields.join(' · ') : details?.message || `Request failed (${response.status})`);
+    throw new RequestError(fields?.length ? fields.join(' · ') : details?.message || `Request failed (${response.status})`, response.status);
   }
   return result as T;
 }

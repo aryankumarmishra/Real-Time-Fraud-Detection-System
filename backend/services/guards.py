@@ -25,7 +25,7 @@ class Guard:
         request = (scope.get("client") or ("unknown",))[0]
         path, method = scope["path"], scope["method"]
         category, maximum = "read", 240
-        if path == "/api/explain":
+        if path == "/api/explain" or path.endswith("/explanation"):
             category, maximum = "explain", 20
         elif path == "/api/stream/session":
             category, maximum = "session", 8

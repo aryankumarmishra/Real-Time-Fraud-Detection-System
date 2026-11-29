@@ -18,7 +18,7 @@ export function validateFields(schema: string[], values: Record<string, string>)
   }));
 }
 export function loadCsv(text: string, schema: string[]) {
-  const result = Papa.parse<Record<string, string>>(text, { header: true, skipEmptyLines: 'greedy', transformHeader: h => h.trim() });
+  const result = Papa.parse<Record<string, string>>(text, { header: true, delimiter: ',', skipEmptyLines: 'greedy', transformHeader: h => h.trim() });
   if (result.errors.length) throw new Error(result.errors[0].message);
   const fields = result.meta.fields ?? [];
   if (fields.length !== schema.length || schema.some(x => !fields.includes(x))) throw new Error('CSV must include exactly Time, V1–V28 and Amount.');

@@ -1,6 +1,7 @@
 from typing import Annotated, Literal
 import asyncio
 import hmac
+from contextlib import asynccontextmanager
 from urllib.parse import urlsplit
 
 import pandas as pd
@@ -90,10 +91,22 @@ async def batch(request: Request, entry: Batch):
     return {"items": await score(request, [item.model_dump() for item in entry.transactions], "batch")}
 
 
+@asynccontextmanager
+async def explanation_slot(lock):
+    try:
+        await asyncio.wait_for(lock.acquire(), timeout=.75)
+    except TimeoutError as error:
+        raise HTTPException(503, "Explanation capacity is full. Retry shortly.") from error
+    try:
+        yield
+    finally:
+        lock.release()
+
+
 @api.post("/explain", tags=["Predictions"])
 async def explain(request: Request, entry: Features):
     model = ready(request)
-    async with request.app.state.explanation_lock:
+    async with explanation_slot(request.app.state.explanation_lock):
         return await request.app.state.jobs.run(model.explain, entry.model_dump(), timeout=8)
 
 
@@ -104,7 +117,7 @@ async def explain_transaction(request: Request, transaction_id: str):
     row = await state.jobs.run(state.store.get, transaction_id)
     if row is None or row["reference"] is None or row["model_version"] != model.version:
         raise HTTPException(404, "A matching retained replay transaction was not found.")
-    async with state.explanation_lock:
+    async with explanation_slot(state.explanation_lock):
         return await state.jobs.run(model.explain, model.example(row["reference"]), timeout=8)
 
 
