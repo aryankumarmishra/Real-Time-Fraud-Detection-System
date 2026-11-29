@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 import tempfile
 import time
@@ -163,9 +164,8 @@ def run_training(dataset, config, tracking, activate=False):
             for name in ("model_comparison.png", "feature_importance.png", "dataset.png"):
                 mlflow.log_artifact(str(scratch / name), artifact_path="overview")
             mlflow.log_artifacts(str(test_charts), artifact_path="selected_test")
-            shutil_copy = __import__("shutil").copyfile
             for name in ("model_comparison.png", "feature_importance.png", "dataset.png"):
-                shutil_copy(scratch / name, bundle / name)
+                copyfile(scratch / name, bundle / name)
             model_info = mlflow.sklearn.log_model(winner, name="serving-model",
                                                   input_example=x_train.iloc[:3],
                                                   pip_requirements=["scikit-learn==1.8.0", "imbalanced-learn==0.14.1",
@@ -180,10 +180,9 @@ def run_training(dataset, config, tracking, activate=False):
         for key, anomaly in anomalies.items():
             joblib.dump(anomaly, export / f"{key}.joblib", compress=3)
         np.savez_compressed(bundle / "validation.npz", scores=validation_scores, labels=y_val)
-        np.savez_compressed(bundle / "reference.npz", features=reference.to_numpy(dtype=np.float64))
-        # Chronologically ordered, regularly spaced held-out records with no label-based filtering.
-        indices = np.unique(np.linspace(0, len(test) - 1, min(3000, len(test))).astype(int))
-        replay = test.iloc[indices]
+        np.savez_compressed(bundle / "reference.npz", features=reference.iloc[:72].to_numpy(dtype=np.float64))
+        # The first contiguous slice retains the chronological order and natural local prevalence.
+        replay = test.iloc[:3000]
         np.savez_compressed(bundle / "replay.npz", features=replay[FEATURES].to_numpy(dtype=np.float64),
                             labels=replay[LABEL].to_numpy(dtype=np.int8), indices=replay.index.to_numpy())
         reason = "Lowest illustrative review cost among calibrated supervised candidates on validation data, with Average Precision as the tiebreaker."

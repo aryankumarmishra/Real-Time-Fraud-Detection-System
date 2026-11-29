@@ -23,6 +23,8 @@ def save_model_plots(destination, metrics, curves, threshold_curve):
     ax.set(xticks=[0, 1], yticks=[0, 1], xlabel="Predicted", ylabel="Actual")
     fig.savefig(destination / "confusion.png", dpi=125, bbox_inches="tight")
     plt.close(fig)
+    if not threshold_curve:
+        return
     fig, ax = plt.subplots()
     ax.plot([p["threshold"] for p in threshold_curve], [p["cost"] for p in threshold_curve], color="#007F5F")
     ax.set(xlabel="Threshold", ylabel="Illustrative cost", yscale="symlog")
