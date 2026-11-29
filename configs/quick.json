@@ -1,0 +1,7 @@
+{
+  "seed": 42, "threads": 2, "tuning_iterations": 0, "forest_trees": 55,
+  "boost_trees": 100, "xgb_device": "cpu", "isolation_trees": 55,
+  "isolation_rows": 16000, "lof_rows": 2600, "svm_rows": 2500,
+  "missed_fraud": 250, "false_alert": 15, "manual_review": 4,
+  "high_precision": 0.85
+}
